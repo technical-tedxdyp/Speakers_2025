@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap');
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  background-color: #050505;
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+@keyframes slideVideoRight {
+  0% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(105%);
+  }
+
+  80% {
+    transform: translateX(105%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideTextLeft {
+  0% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-105%);
+  }
+
+  80% {
+    transform: translateX(-105%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.premium-card {
+  width: 380px;
+  background: linear-gradient(145deg, #111111, #0a0a0a);
+  border: 1px solid #222;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.premium-card::before {
+  content: "NOW PLAYING";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #e62b1e;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 6px;
+  opacity: 0;
+  z-index: 0;
+}
+
+.premium-card:hover {
+  border-color: #e62b1e;
+  box-shadow: 0 20px 40px rgba(230, 43, 30, 0.2);
+}
+
+.premium-card:hover::before {
+  opacity: 1;
+  animation: pulseMessage 1s infinite;
+}
+
+@keyframes pulseMessage {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.95);
+    text-shadow: 0 0 10px rgba(230, 43, 30, 0.2);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+    text-shadow: 0 0 20px rgba(230, 43, 30, 0.8);
+  }
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  background-color: #000;
+  border-bottom: 1px solid #222;
+  z-index: 2;
+}
+
+.premium-card:hover .video-wrapper {
+  animation: slideVideoRight 1s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.card-content {
+  padding: 30px 25px;
+  position: relative;
+  background: linear-gradient(145deg, #111111, #0a0a0a);
+}
+
+.premium-card:hover .card-content {
+  animation: slideTextLeft 1s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.badge {
+  display: inline-block;
+  background-color: rgba(230, 43, 30, 0.1);
+  color: #e62b1e;
+  padding: 6px 12px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  border: 1px solid rgba(230, 43, 30, 0.3);
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 12px 0;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+.premium-card:hover .card-title {
+  color: #e62b1e;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: #888888;
+  line-height: 1.7;
+  margin: 0 0 20px 0;
+  font-weight: 500;
+}
+
+.watch-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.premium-card:hover .watch-btn {
+  opacity: 1;
+  color: #e62b1e;
+}
+
+.app-container {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  width: 100%;
+  box-sizing: border-box;
+}
